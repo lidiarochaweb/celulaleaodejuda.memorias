@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Leão de Judá — Nosso Álbum de Memórias</title>
+<meta name="claude:search" content="Álbum de memórias colaborativo da célula cristã Leão de Judá, no Copo de Cristal. Visitantes enviam fotos, homenagens, depoimentos, gratidão, músicas e mensagens para a cápsula do tempo. Visual escuro com detalhes dourados, leão 3D, livro e polaroids.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--bg:#0b0906;--card:#17120b;--gold:#e8b84a;--gold2:#f6dc8f;--tx:#f3ead7;--mut:#a8997c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#2a1d0a,var(--bg) 60%);color:var(--tx);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+.gold{color:var(--gold)}
+.song{color:var(--gold2);text-decoration:none;border:1px solid var(--gold);border-radius:99px;padding:9px 16px;font-size:14px;display:inline-block}
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;position:relative;overflow:hidden;perspective:900px}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage{position:relative;width:220px;height:200px;transform-style:preserve-3d;margin-bottom:8px}
+.lion{font-size:110px;position:absolute;left:50%;top:0;transform:translateX(-50%);filter:sepia(1) saturate(4) hue-rotate(-10deg) brightness(1.1) drop-shadow(0 0 24px #e8b84a);animation:spin 9s ease-in-out infinite}
+@keyframes spin{0%,100%{transform:translateX(-50%) rotateY(-25deg)}50%{transform:translateX(-50%) rotateY(25deg)}}
+.book{position:absolute;left:50%;bottom:0;width:170px;height:70px;transform:translateX(-50%) rotateX(55deg);transform-style:preserve-3d}
+.book i{position:absolute;top:0;width:85px;height:70px;background:linear-gradient(90deg,#f6dc8f,#c9962e);border:1px solid #7a5a14;transform-origin:left center}
+.book i:first-child{left:0;transform-origin:right center;animation:pg1 4s 1s both}
+.book i:last-child{left:85px;animation:pg2 4s 1s both}
+@keyframes pg1{from{transform:rotateY(90deg)}to{transform:rotateY(0)}}
+@keyframes pg2{from{transform:rotateY(-90deg)}to{transform:rotateY(0)}}
+h1{font-size:clamp(34px,10vw,64px);letter-spacing:.12em;margin:8px 0;background:linear-gradient(#f6dc8f,#c9962e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{max-width:520px;color:var(--mut);line-height:1.5;margin:6px auto}
+.btn{background:linear-gradient(#f6dc8f,#c9962e);color:#1a1205;border:0;border-radius:99px;padding:14px 26px;font-weight:bold;letter-spacing:.08em;cursor:pointer;box-shadow:0 0 22px #e8b84a55;transition:transform .2s}
+.btn:active{transform:scale(.95)}.btn.sm{padding:9px 16px;font-size:14px}
+.ghost{background:none;border:1px solid var(--gold);color:var(--gold);box-shadow:none}
+#music{position:fixed;right:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:30;width:42px;height:42px;padding:0;font-size:18px}
+#app{display:none;max-width:900px;margin:0 auto;padding:0 14px 40px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#0b0906ee;backdrop-filter:blur(8px);display:flex;gap:8px;overflow-x:auto;padding:10px 54px 10px 0;margin:0 -14px;padding-left:14px;scrollbar-width:none}
+nav button{white-space:nowrap;background:var(--card);border:1px solid #3a2d14;border-radius:99px;padding:8px 14px;cursor:pointer;color:var(--mut)}
+nav button.on{background:var(--gold);color:#1a1205;border-color:var(--gold)}
+.count{text-align:center;color:var(--mut);font-size:14px;margin:12px 0}
+h2{text-align:center;color:var(--gold2);margin:18px 0 4px}
+.q{text-align:center;font-style:italic;color:var(--mut);margin:0 0 16px}
+form{background:var(--card);border:1px solid #3a2d14;border-radius:16px;padding:14px;margin:12px 0;display:none;gap:10px;flex-direction:column}
+form.open{display:flex}
+label{font-size:13px;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+input,select,textarea{background:#0f0b06;border:1px solid #3a2d14;border-radius:10px;padding:10px;width:100%}
+textarea{min-height:90px}.hp{position:absolute;left:-9999px}
+.chk{flex-direction:row;align-items:flex-start;gap:8px}.chk input{width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:16px;perspective:1000px}
+.card{background:linear-gradient(145deg,#1d160c,#120d07);border:1px solid #3a2d14;border-radius:12px;padding:14px;animation:in .6s both;position:relative}
+@keyframes in{from{opacity:0;transform:translateY(24px) rotateX(18deg)}to{opacity:1;transform:none}}
+.pol{background:#f7f1e3;color:#2a2216;padding:10px 10px 14px;box-shadow:0 8px 22px #000a;cursor:pointer;border:0;border-radius:3px;transform:rotate(var(--r))}
+.pol:hover{transform:rotate(0) scale(1.04);z-index:2}
+.pol img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#ddd}
+.pol .cap{font-family:'Brush Script MT',cursive,Georgia;font-size:18px;margin-top:8px}
+.pol .meta,.pol .re button{color:#6b5a3a}
+.letter{background:#f3e8cc;color:#3a2c12;font-family:'Brush Script MT','Segoe Script',cursive,Georgia;font-size:19px;line-height:1.35}
+.letter .meta{color:#7a6538;font-family:Georgia;font-size:12px}
+.meta{font-size:12px;color:var(--mut);margin-top:6px}
+.re{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.re button{background:#0003;border:1px solid #8884;border-radius:99px;padding:3px 9px;cursor:pointer;font-size:14px}
+.tag{font-size:11px;background:#c33;color:#fff;border-radius:6px;padding:2px 6px;margin-right:4px}
+.mod{display:flex;gap:6px;margin-top:8px}
+.bar{display:flex;gap:8px;margin:12px 0}
+.empty{text-align:center;color:var(--mut);padding:30px}
+.box{display:block;margin:20px auto;font-size:90px;background:none;border:0;cursor:pointer;filter:drop-shadow(0 0 20px #e8b84a);transition:transform .5s;transform-style:preserve-3d}
+.box.open{animation:shake .7s}
+@keyframes shake{25%{transform:rotateZ(-8deg) rotateY(20deg)}75%{transform:rotateZ(8deg) rotateY(-20deg)}}
+.reveal{max-width:420px;margin:0 auto}
+.tl{border-left:2px solid var(--gold);margin:16px 6px;padding-left:16px}.tl .card{margin-bottom:14px}.tl .card:before{content:"";position:absolute;left:-25px;top:18px;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.page{perspective:1200px;max-width:440px;margin:16px auto}
+.page .card{min-height:240px;transform-origin:left center}
+.page .flip{animation:flip .6s both}
+@keyframes flip{from{transform:rotateY(-80deg);opacity:.2}to{transform:none;opacity:1}}
+.nv{display:flex;justify-content:center;gap:16px;align-items:center;color:var(--mut)}
+svg text{font-family:Georgia}
+.leaf{cursor:pointer;transition:transform .2s;transform-box:fill-box;transform-origin:center}.leaf:hover{transform:scale(1.4)}
+.quote{text-align:center;font-style:italic;color:var(--gold2);max-width:560px;margin:34px auto;line-height:1.5}
+#lb{position:fixed;inset:0;background:#000d;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;perspective:1200px}
+#lb.on{display:flex}#lb .card{max-width:520px;max-height:90vh;overflow:auto;animation:flip .6s both}
+#lb img{width:100%;border-radius:6px}
+footer{text-align:center;padding:30px 16px calc(30px + env(safe-area-inset-bottom,0px));border-top:1px solid #3a2d14;color:var(--mut);font-size:13px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--gold);color:#1a1205;padding:10px 18px;border-radius:99px;z-index:60;max-width:90vw;text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<button id="music" class="btn ghost" title="Música instrumental" aria-label="Ativar ou desativar música">♪</button>
+<section id="hero">
+<canvas id="fx"></canvas>
+<h1>LEÃO DE JUDÁ</h1>
+<p class="sub gold">Uma história escrita por muitas vidas, unidas por um só propósito.</p>
+<p class="sub">Cada encontro deixou uma lembrança. Cada pessoa faz parte dessa história. E cada memória merece ser guardada.</p>
+<p><button class="btn" id="open">ABRIR NOSSO ÁLBUM</button></p>
+<p><a class="song" href="https://www.youtube.com/results?search_query=N%C3%A3o+%C3%A9+tarde+para+se+sonhar+Diante+do+Trono" target="_blank" rel="noopener">🎵 Ouvir “Não é tarde para se sonhar”</a></p>
+</section>
+<main id="app">
+<nav id="nav"></nav>
+<p style="text-align:center;margin:12px 0 0"><a class="song" href="https://www.youtube.com/results?search_query=N%C3%A3o+%C3%A9+tarde+para+se+sonhar+Diante+do+Trono" target="_blank" rel="noopener">🎵 Ouvir “Não é tarde para se sonhar”</a></p>
+<div class="count" id="count"></div>
+<div id="view"></div>
+<p class="quote" id="quote"></p>
+<footer>
+<b class="gold">LEÃO DE JUDÁ</b><br>Copo de Cristal<br><i>“Uma história de fé, comunhão e memórias que merecem ser eternizadas.”</i><br><br>
+Privacidade: fotos e textos enviados ficam visíveis a quem tem o link, após aprovação da moderação. Ao enviar, você consente com a publicação. Para pedir a remoção de qualquer conteúdo, use o botão “Pedir remoção” no próprio cartão.
+</footer>
+</main>
+<div id="lb"></div>
+<script>
+const $=s=>document.querySelector(s);
+function h(t,p={},...k){const e=document.createElement(t);for(const[a,v]of Object.entries(p)){if(a==='class')e.className=v;else if(a.startsWith('on'))e.addEventListener(a.slice(2),v);else if(v!=null)e.setAttribute(a,v)}for(const c of k.flat())if(c!=null)e.append(c.nodeType?c:document.createTextNode(c));return e}
+const CATS=['Nossos encontros','Momentos engraçados','Confraternizações','Adoração e oração','Passeios','Bastidores','Pessoas especiais','Momentos inesquecíveis'];
+const QS=['Não somos apenas pessoas que se encontram. Somos histórias que se conectaram.','Cada sorriso, cada oração e cada abraço fazem parte da nossa história.','Existem momentos que passam. E existem momentos que permanecem para sempre.','Uma família construída em Cristo.','Que nunca nos faltem motivos para agradecer pelo que vivemos juntos.'];
+const F={name:['name','Seu nome','text'],to:['to','Homenageado(a) (opcional)','text'],text:['text','Sua mensagem','area'],date:['date','Data ou ocasião','text'],link:['link','Link do YouTube ou Spotify','url'],cat:['cat','Categoria','cat'],photo:['photo','Foto ou vídeo curto (opcional)','file']};
+const S=[
+{id:'mural',n:'Mural',t:'Nosso Mural de Memórias',q:'Cada foto guarda uma história. Conte a sua.',type:'memoria',f:['name','text','date','cat','photo'],tl:'Legenda e história'},
+{id:'hist',n:'História',t:'Nossa História',q:'Como tudo começou, e cada passo até aqui.',type:'historia',f:['name','date','text'],tl:'O que aconteceu?',view:'tl'},
+{id:'depo',n:'Depoimentos',t:'O que a Leão de Judá representa para mim?',q:'O que você leva no coração depois de fazer parte da Leão de Judá?',type:'depoimento',f:['name','ex','text'],ex:['Sobre o que quer falar?',['O que mais gostei de viver aqui','Qual encontro marcou minha vida','O que aprendi com essa célula','Quem me marcou de alguma forma','Qual momento gostaria de viver de novo','O que a Leão de Judá representa para mim']]},
+{id:'hom',n:'Homenagens',t:'Mural de Homenagens',q:'Agradeça, reconheça, abrace com palavras.',type:'homenagem',f:['name','to','text','photo'],letter:1,tl:'Sua homenagem'},
+{id:'caixa',n:'Caixinha',t:'Caixinha de Lembranças',q:'Toque na caixa e receba uma lembrança.',type:'caixa',f:['name','ex','text'],ex:['Complete a frase',['Uma coisa que nunca vou esquecer…','Uma das melhores noites que vivi…','Uma lembrança que me faz sorrir…','Uma palavra que define nossa célula…','Se eu pudesse reviver um momento…']],view:'box'},
+{id:'grat',n:'Gratidão',t:'Até aqui, o Senhor nos sustentou.',q:'Pelo que você é grato? (deixe o nome em branco para ser anônimo)',type:'gratidao',f:['name','text'],view:'book',opt:1,tl:'Sou grato por…'},
+{id:'play',n:'Playlist',t:'Nossa Playlist',q:'Músicas que marcaram nossos encontros.',type:'playlist',f:['name','title','artist','text','link'],tl:'Por que escolheu essa música?'},
+{id:'riso',n:'Sorrisos',t:'Momentos que nos fazem sorrir',q:'Fotos, frases e situações que fizeram todos rirem.',type:'sorriso',f:['name','text','photo'],tl:'Conte o momento'},
+{id:'arv',n:'Árvore',t:'Árvore da Nossa Família',q:'Cada folha é uma pessoa. Toque para ler; acrescente a sua.',type:'arvore',f:['name','text'],view:'tree',tl:'Uma pequena mensagem'},
+{id:'caps',n:'Cápsula',t:'Cápsula do Tempo',q:'Deixe uma mensagem para ser aberta no futuro.',type:'capsula',f:['name','open','text'],tl:'O que desejo para nossa célula…',view:'caps'}
+];
+F.title=['title','Nome da música','text'];F.artist=['artist','Artista','text'];F.open=['open','Data de abertura','date'];
+let db,assets,owner=false,posts=[],reacts={},sec=S[0],last=0,formOpen=false;
+const vis=p=>p.status==='ok'||owner;
+const rot=id=>((([...id].reduce((a,c)=>a+c.charCodeAt(0),0)%9)-4)+'deg');
+const toast=m=>{const t=h('div',{class:'toast'},m);document.body.append(t);setTimeout(()=>t.remove(),3500)};
+const src=p=>p.photo?'/_blob/'+p.photo:null;
+const fmt=ts=>new Date(ts).toLocaleDateString('pt-BR');
+
+/* hero fx */
+const cv=$('#fx'),cx=cv.getContext('2d');let ps=[];
+function sz(){cv.width=innerWidth;cv.height=innerHeight}sz();addEventListener('resize',sz);
+for(let i=0;i<45;i++)ps.push({x:Math.random(),y:Math.random(),r:Math.random()*2+.5,v:Math.random()*.0004+.0001});
+(function loop(){cx.clearRect(0,0,cv.width,cv.height);for(const p of ps){p.y-=p.v;if(p.y<0)p.y=1;cx.fillStyle='rgba(232,184,74,'+(.3+p.r/4)+')';cx.beginPath();cx.arc(p.x*cv.width,p.y*cv.height,p.r,0,7);cx.fill()}requestAnimationFrame(loop)})();
+/* music (soft synthesized pad, no external files) */
+let ac,on=false,nodes=[];
+$('#music').onclick=()=>{if(!on){ac=ac||new AudioContext();const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=700;const g=ac.createGain();g.gain.value=.05;f.connect(g);g.connect(ac.destination);nodes=[196,246.9,293.7,392].map((fr,i)=>{const o=ac.createOscillator();o.frequency.value=fr;o.detune.value=i*3;o.connect(f);o.start();return o});on=true;$('#music').textContent='❚❚'}else{nodes.forEach(o=>o.stop());on=false;$('#music').textContent='♪'}};
+$('#open').onclick=()=>{$('#hero').style.display='none';$('#app').style.display='block';scrollTo(0,0);go(S[0])};
+
+/* nav */
+const nav=$('#nav');S.forEach(s=>nav.append(h('button',{'data-id':s.id,onclick:()=>go(s)},s.n)));
+function go(s){sec=s;formOpen=false;nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.id===s.id));$('#quote').textContent=QS[S.indexOf(s)%QS.length];buildView();}
+
+function buildView(){
+ const v=$('#view');v.replaceChildren();
+ v.append(h('h2',{},sec.t),h('p',{class:'q'},sec.q));
+ const bt=h('button',{class:'btn sm',onclick:()=>{f.classList.toggle('open')}},'＋ Deixar minha lembrança');
+ const f=buildForm();
+ v.append(h('div',{style:'text-align:center'},bt),f);
+ if(sec.id==='mural')v.append(h('div',{class:'bar'},h('input',{id:'sq',placeholder:'Buscar por nome, data ou texto',oninput:renderList}),h('select',{id:'sc',onchange:renderList},h('option',{value:''},'Todas'),CATS.map(c=>h('option',{},c)))));
+ v.append(h('div',{id:'list'}));renderList();
+}
+function buildForm(){
+ const f=h('form',{onsubmit:e=>{e.preventDefault();submit(f)}});
+ for(const k of sec.f){
+  if(k==='ex'){f.append(h('label',{},sec.ex[0],h('select',{name:'extra'},sec.ex[1].map(o=>h('option',{},o)))));continue}
+  if(k==='text'){f.append(h('label',{},sec.tl||'Sua mensagem',h('textarea',{name:'text',required:'',maxlength:'1500'})));continue}
+  const d=F[k];if(!d)continue;
+  if(k==='photo'){if(assets)f.append(h('label',{},d[1],h('input',{type:'file',name:'photo',accept:'image/*,video/mp4,video/webm'})));continue}
+  if(k==='cat'){f.append(h('label',{},d[1],h('select',{name:'cat'},CATS.map(c=>h('option',{},c)))));continue}
+  const t=k==='open'?'date':d[2]==='url'?'url':'text';
+  f.append(h('label',{},d[1]+(sec.opt&&k==='name'?' (opcional)':''),h('input',{type:t,name:k==='open'?'open':d[0],maxlength:'120',...((k==='name'&&!sec.opt)||k==='title'||k==='open'?{required:''}:{})})));
+ }
+ f.append(h('input',{class:'hp',name:'website',tabindex:'-1',autocomplete:'off'}));
+ f.append(h('label',{class:'chk'},h('input',{type:'checkbox',name:'ok',required:''}),'Autorizo a publicação deste conteúdo (incluindo fotos) no álbum da célula.'));
+ f.append(h('button',{class:'btn',type:'submit'},'ENVIAR'));
+ return f;
+}
+async function submit(f){
+ const d=new FormData(f);if(d.get('website'))return;
+ if(Date.now()-last<15000)return toast('Aguarde alguns segundos para enviar de novo.');
+ const btn=f.querySelector('[type=submit]');btn.disabled=true;
+ try{
+  let photo=null,kind=null;const file=d.get('photo');
+  if(file&&file.size){
+   if(file.size>12e6)throw new Error('Arquivo muito grande (máx. 12 MB).');
+   const r=await assets.upload(file);photo=r.id;kind=file.type.startsWith('video')?'v':'i';
+  }
+  const link=(d.get('link')||'').trim();
+  await db.collection('posts').add({type:sec.type,name:(d.get('name')||'').trim()||(sec.opt?'Anônimo':''),to:d.get('to')||'',text:d.get('text')||'',extra:d.get('extra')||'',date:d.get('date')||'',cat:d.get('cat')||'',title:d.get('title')||'',artist:d.get('artist')||'',open:d.get('open')||'',link:/^https:\/\//.test(link)?link:'',photo,kind,ts:Date.now(),status:owner?'ok':'pending'});
+  last=Date.now();f.reset();f.classList.remove('open');toast(owner?'Publicado!':'Recebemos! Aparecerá após a aprovação da moderação. 🙏');
+ }catch(e){toast(e.message||'Não foi possível enviar. Tente novamente.')}
+ btn.disabled=false;
+}
+
+/* cards */
+function reactions(p){
+ const r=h('div',{class:'re'});const c=reacts[p.id]||{};
+ for(const e of['❤️','😂','🙏','🙌'])r.append(h('button',{onclick:()=>db.collection('reactions').add({pid:p.id,k:e,ts:Date.now()}).catch(()=>toast('Não foi possível reagir.'))},e+' '+(c[e]||0)));
+ return r;
+}
+function modbar(p){
+ const m=h('div',{class:'mod'});
+ if(!owner){m.append(h('button',{class:'btn sm ghost',onclick:()=>db.doc('posts/'+p.id).update({reported:true}).then(()=>toast('Pedido enviado ao administrador.'))},'Pedir remoção'));return m}
+ if(p.status!=='ok')m.append(h('button',{class:'btn sm',onclick:()=>db.doc('posts/'+p.id).update({status:'ok'})},'Aprovar'));
+ m.append(h('button',{class:'btn sm ghost',onclick:()=>{if(p.confirm){db.doc('posts/'+p.id).delete()}else{p.confirm=1;toast('Toque de novo para remover')}}},'Remover'));
+ return m;
+}
+function media(p){const s=src(p);if(!s)return null;return p.kind==='v'?h('video',{src:s,controls:'',playsinline:'',style:'width:100%'}):h('img',{src:s,alt:p.text.slice(0,60),loading:'lazy'})}
+function card(p,cls){
+ const c=h('div',{class:'card '+(cls||''),style:'--r:'+rot(p.id)});
+ if(p.status!=='ok')c.append(h('span',{class:'tag'},'Pendente'));
+ if(p.reported)c.append(h('span',{class:'tag'},'Remoção pedida'));
+ if(cls==='pol'){c.append(media(p)||h('div',{style:'aspect-ratio:1;display:grid;place-items:center;font-size:48px;background:#e9dfc6'},''));c.append(h('div',{class:'cap'},p.text.length>90?p.text.slice(0,90)+'…':p.text));c.onclick=e=>{if(e.target.closest('button'))return;lightbox(p)}}
+ else{
+  if(p.extra)c.append(h('div',{class:'meta'},p.extra));
+  if(p.title)c.append(h('b',{},'🎵 '+p.title+(p.artist?' — '+p.artist:'')));
+  if(p.to)c.append(h('div',{class:'meta'},'Para: '+p.to));
+  const m=media(p);if(m){m.style.cssText='width:100%;border-radius:6px;margin:6px 0';c.append(m)}
+  c.append(h('p',{},p.text));
+  if(p.link)c.append(h('a',{href:p.link,target:'_blank',rel:'noopener',style:'color:var(--gold)'},'▶ Ouvir'));
+ }
+ c.append(h('div',{class:'meta'},'— '+(p.name||'Anônimo')+' · '+(p.date||fmt(p.ts))+(p.cat?' · '+p.cat:'')));
+ if(['memoria','sorriso','homenagem'].includes(p.type))c.append(reactions(p));
+ c.append(modbar(p));
+ return c;
+}
+function lightbox(p){const l=$('#lb');l.replaceChildren(h('div',{class:'card'},media(p)||'',h('p',{},p.text),h('div',{class:'meta'},'— '+(p.name||'Anônimo')+' · '+(p.date||fmt(p.ts))),h('div',{class:'re'},h('button',{onclick:()=>navigator.share?navigator.share({title:'Leão de Judá',text:p.text.slice(0,100),url:location.href.split('#')[0]}):toast('Copie o link da página para compartilhar.')},'↗ Compartilhar'),h('button',{onclick:()=>l.classList.remove('on')},'Fechar'))));l.classList.add('on');l.onclick=e=>{if(e.target===l)l.classList.remove('on')}}
+
+function renderList(){
+ const L=$('#list');if(!L)return;L.replaceChildren();
+ let a=posts.filter(p=>p.type===sec.type&&vis(p));
+ if(sec.id==='mural'){const q=($('#sq')?.value||'').toLowerCase(),c=$('#sc')?.value;a=a.filter(p=>(!c||p.cat===c)&&(!q||(p.name+p.text+p.date+p.cat).toLowerCase().includes(q)))}
+ if(!a.length){L.append(h('p',{class:'empty'},'Ainda não há lembranças aqui. Seja o primeiro a deixar a sua. ✨'));return}
+ const v=sec.view;
+ if(v==='tl'){const t=h('div',{class:'tl'});[...a].sort((x,y)=>x.ts-y.ts).forEach(p=>t.append(card(p)));L.append(t)}
+ else if(v==='box'){
+  const out=h('div',{class:'reveal'});const b=h('button',{class:'box',onclick:()=>{b.classList.remove('open');void b.offsetWidth;b.classList.add('open');const ok=a.filter(p=>p.status==='ok');const p=(ok.length?ok:a)[Math.floor(Math.random()*(ok.length||a.length))];setTimeout(()=>out.replaceChildren(card(p,'letter')),500)}},'🎁');
+  L.append(b,out)}
+ else if(v==='book'){
+  let i=0;const pg=h('div',{class:'page'});const lab=h('span',{});
+  const show=()=>{pg.replaceChildren(h('div',{class:'flip'},card(a[i],'letter')));lab.textContent=(i+1)+' / '+a.length};
+  L.append(pg,h('div',{class:'nv'},h('button',{class:'btn sm ghost',onclick:()=>{i=(i-1+a.length)%a.length;show()}},'‹'),lab,h('button',{class:'btn sm ghost',onclick:()=>{i=(i+1)%a.length;show()}},'›')));show()}
+ else if(v==='tree'){
+  const ns='http://www.w3.org/2000/svg';const s=document.createElementNS(ns,'svg');s.setAttribute('viewBox','0 0 360 400');s.style.cssText='width:100%;max-width:480px;display:block;margin:auto';
+  s.innerHTML='<path d="M170 400 C175 330 165 300 150 250 M190 400 C185 330 195 290 215 240 M180 330 C180 280 180 240 180 200" stroke="#6b4a1a" stroke-width="14" fill="none" stroke-linecap="round"/>';
+  const out=h('div',{class:'reveal'});
+  a.forEach((p,i)=>{const ang=i*2.4,r=18+Math.sqrt(i+1)*22,x=180+Math.cos(ang)*r*1.35,y=150+Math.sin(ang)*r*.95;
+   const lf=document.createElementNS(ns,'path');lf.setAttribute('d','M0 0 C10 -8 12 -20 0 -28 C-12 -20 -10 -8 0 0Z');lf.setAttribute('transform','translate('+x+' '+y+') rotate('+(ang*57%360)+')');lf.setAttribute('fill',i%2?'#e8b84a':'#f6dc8f');lf.setAttribute('class','leaf');
+   lf.onclick=()=>out.replaceChildren(card(p,'letter'));const t=document.createElementNS(ns,'title');t.textContent=p.name;lf.append(t);s.append(lf)});
+  L.append(s,out)}
+ else if(v==='caps'){
+  const g=h('div',{class:'grid'});const today=new Date().toISOString().slice(0,10);
+  a.forEach(p=>{if(p.open>today&&!owner){g.append(h('div',{class:'card'},h('div',{style:'font-size:40px;text-align:center'},'🔒'),h('p',{class:'meta',style:'text-align:center'},'Cápsula de '+p.name+' · abre em '+p.open.split('-').reverse().join('/'))))}else g.append(card(p,'letter'))});L.append(g)}
+ else{const g=h('div',{class:'grid'});a.forEach(p=>g.append(card(p,sec.id==='mural'||sec.id==='riso'&&p.photo?'pol':sec.letter?'letter':'')));L.append(g)}
+}
+function stats(){const ok=posts.filter(p=>p.status==='ok');$('#count').textContent='📷 '+ok.filter(p=>p.photo).length+' fotos · 💛 '+ok.length+' memórias'+(owner?' · '+(posts.length-ok.length)+' aguardando moderação':'')}
+
+/* start */
+(async()=>{
+ try{const c=await window.claude.use('db');db=c;assets=await window.claude.use('assets');const u=await window.claude.use('user');owner=(await u?.isOwner())??false}catch(e){}
+ const it=setTimeout(()=>{if(!db)toast('Entre com sua conta Claude para participar do álbum.')},10000);
+ if(!db)return;clearTimeout(it);
+ db.collection('posts').orderBy('ts','desc').limit(500).onSnapshot(s=>{posts=s.docs.map(d=>({id:d.id,...d.data()}));stats();renderList()},()=>toast('Falha ao carregar o mural.'));
+ db.collection('reactions').limit(3000).onSnapshot(s=>{reacts={};s.docs.forEach(d=>{const x=d.data();(reacts[x.pid]=reacts[x.pid]||{})[x.k]=(reacts[x.pid][x.k]||0)+1});renderList()});
+})();
+</script>
+</body>
+</html>
